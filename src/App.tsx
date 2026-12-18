@@ -9,8 +9,7 @@ import { descriptions, experiences, skillGroups } from './data'
 const InfrastructureScene = lazy(() => import('./InfrastructureScene'))
 const navItems = ['Home', 'About', 'Skills', 'Experience', 'Impact', 'Architecture', 'Contact']
 const email = 'sherryverma96@gmail.com'
-const linkedin = import.meta.env.VITE_LINKEDIN_URL as string | undefined
-const linkedinUrl = linkedin && /^https:\/\/(www\.)?linkedin\.com\//i.test(linkedin) ? linkedin : undefined
+const linkedinUrl = 'https://www.linkedin.com/in/sherry-verma-291269164/'
 
 function SectionHeading({ index, label, title, description }: { index: string; label: string; title: string; description?: string }) {
   return <div className="section-heading">
@@ -62,7 +61,7 @@ function Hero() {
           <a className="button button-primary" href="#experience">Explore My Experience <ArrowUpRight size={16} /></a>
           <a className="button button-outline" href="#contact">Let's Connect <ArrowRight size={16} /></a>
         </div>
-        <a className="resume-link" href="/Sherry-Verma-Resume.pdf" download><ArrowDownToLine size={15} /> Download Resume <span>PDF</span></a>
+        <a className="resume-link" href={`${import.meta.env.BASE_URL}Sherry-Verma-Resume.pdf`} download><ArrowDownToLine size={15} /> Download Resume <span>PDF</span></a>
       </div>
       <div className="hero-visual" aria-label="Illustration of a connected cloud infrastructure ecosystem">
         <div className="visual-top"><span><i /> LIVE INFRASTRUCTURE</span><span>SYS.01 / CLOUD</span></div>
