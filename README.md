@@ -6,6 +6,6 @@ The LinkedIn link points to [Sherry's profile](https://www.linkedin.com/in/sherr
 
 ## GitHub Pages
 
-The site deploys automatically from `main` through the **Deploy to GitHub Pages** workflow. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The first deployment is available at <https://grovernitin48.github.io/sherryvermaresume/>.
+The site deploys automatically from `main` through the **Deploy to GitHub Pages** workflow. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions** and the custom domain to `sherryverma.xyz`. The site is built for the root of <https://sherryverma.xyz/>, not a repository subpath.
 
 To publish changes, merge them into `main`; deployments can also be started manually from the Actions tab.
