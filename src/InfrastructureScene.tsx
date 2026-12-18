@@ -80,10 +80,10 @@ export default function InfrastructureScene() {
     }
     element.addEventListener('pointermove', onMove)
     let frame = 0
-    const clock = new THREE.Clock()
+    const start = performance.now()
     const animate = () => {
       frame = requestAnimationFrame(animate)
-      const time = clock.getElapsedTime()
+      const time = (performance.now() - start) / 1000
       core.rotation.y = time * 0.12
       core.rotation.x = time * 0.06
       inner.rotation.y = -time * 0.17

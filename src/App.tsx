@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowDownToLine, ArrowRight, ArrowUpRight, Box, Check, ChevronDown,
   Cloud, Container, Copy, Database, ExternalLink, GitBranch, Globe2, Layers3,
@@ -43,7 +43,7 @@ function Navigation() {
 function Hero() {
   const [showScene, setShowScene] = useState(false)
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)')
+    const media = window.matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)')
     const update = () => setShowScene(media.matches)
     update()
     media.addEventListener('change', update)
@@ -55,8 +55,8 @@ function Hero() {
       <div className="hero-copy">
         <div className="terminal-label"><span className="terminal-dot" /> root@sherry-verma:~# <strong>whoami</strong><span className="cursor">_</span></div>
         <p className="hero-kicker">DEVOPS ENGINEER <span>//</span> CLOUD ARCHITECTURE</p>
-        <h1>Building what<br /><em>runs</em> the world<span className="green">.</span></h1>
-        <div className="hero-identity"><span className="identity-line" /><div><strong>SHERRY VERMA</strong><small>Senior DevOps Engineer <span> / </span> 9 Years of Engineering Excellence</small></div></div>
+        <h1>SHERRY<br /><em>VERMA</em><span className="green">.</span></h1>
+        <div className="hero-identity"><span className="identity-line" /><div><strong>Senior DevOps Engineer</strong><small>9 Years of Engineering Excellence</small></div></div>
         <p className="hero-description">Engineering resilient cloud infrastructure, automating complex deployments, and building highly available systems at scale.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#experience">Explore My Experience <ArrowUpRight size={16} /></a>
@@ -85,6 +85,30 @@ function Hero() {
   </section>
 }
 
+function Counter({ value, suffix = '' }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const [count, setCount] = useState(value)
+  useEffect(() => {
+    const element = ref.current
+    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now()
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / 800, 1)
+        setCount(Math.round(progress * value))
+        if (progress < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+    }, { threshold: 0.5 })
+    observer.observe(element)
+    return () => { observer.disconnect(); cancelAnimationFrame(frame) }
+  }, [value])
+  return <span ref={ref} aria-label={`${value}${suffix}`}>{count}{suffix}</span>
+}
+
 function About() {
   return <section id="about" className="section about-section"><div className="container">
     <SectionHeading index="01" label="THE OPERATOR" title="Building infrastructure that never sleeps." description="A little about the person behind the systems." />
@@ -92,7 +116,7 @@ function About() {
       <div className="about-lead"><div className="quote-mark">“</div><p>Great infrastructure is invisible.<br /><span>Its impact isn’t.</span></p><div className="signature"><span>SV</span><div>SHERRY VERMA<small>SENIOR DEVOPS ENGINEER</small></div></div></div>
       <div className="about-copy"><p>Dynamic and results-oriented Senior DevOps Engineer with 9 years of experience designing, automating, and managing cloud infrastructure and application deployment ecosystems.</p><p>Specialized in AWS cloud architecture, Kubernetes orchestration, CI/CD automation, infrastructure as code, production reliability, disaster recovery, and cloud cost optimization.</p><p>Experienced in leading infrastructure initiatives, improving deployment efficiency, strengthening security practices, and building highly available distributed systems.</p></div>
     </div>
-    <div className="metrics"><div><strong>9<span>+</span></strong><small>YEARS EXPERIENCE</small></div><div><strong>04</strong><small>ORGANIZATIONS</small></div><div><Cloud /><small>CLOUD INFRASTRUCTURE</small></div><div><Radio /><small>PRODUCTION RELIABILITY</small></div></div>
+    <div className="metrics"><div><strong><Counter value={9} suffix="+" /></strong><small>YEARS EXPERIENCE</small></div><div><strong><Counter value={4} /></strong><small>ORGANIZATIONS</small></div><div><Cloud /><small>CLOUD INFRASTRUCTURE</small></div><div><Radio /><small>PRODUCTION RELIABILITY</small></div></div>
   </div></section>
 }
 
