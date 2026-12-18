@@ -39,6 +39,39 @@ function Navigation() {
   </header>
 }
 
+function CloudCoreIllustration() {
+  return <svg className="visual-fallback" viewBox="0 0 320 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="core-face" x2="1" y2="1">
+        <stop stopColor="#29694f" /><stop offset=".48" stopColor="#123a2c" /><stop offset="1" stopColor="#0a1c17" />
+      </linearGradient>
+      <linearGradient id="core-edge" x2="0" y2="1">
+        <stop stopColor="#42eea2" /><stop offset="1" stopColor="#154e3a" />
+      </linearGradient>
+      <radialGradient id="core-halo">
+        <stop stopColor="#21d98a" stopOpacity=".25" /><stop offset="1" stopColor="#21d98a" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse cx="160" cy="147" rx="130" ry="128" fill="url(#core-halo)" />
+    <path d="M33 145l127 57 127-57M63 94l97 43 97-43M160 64v180" fill="none" stroke="#5cba91" strokeOpacity=".22" strokeDasharray="3 6" />
+    <path d="M39 215l121-51 121 51-121 52Z" fill="#061810" stroke="#28654b" />
+    <path d="M61 210v-11l99 43 99-43v11l-99 43Z" fill="#102b21" stroke="#28654b" />
+    <path d="M61 199l99-42 99 42-99 43Z" fill="#102f23" stroke="#387b5d" />
+    <path d="M90 199l70-30 70 30-70 30Z" fill="#123d2c" stroke="#3e9a73" />
+    <ellipse cx="160" cy="139" rx="122" ry="41" transform="rotate(-19 160 139)" fill="none" stroke="#398063" strokeDasharray="3 5" />
+    <g className="core-float">
+      <path d="M160 64l57 33v67l-57 33-57-33V97Z" transform="translate(8 9)" fill="url(#core-edge)" stroke="#59d79f" />
+      <path d="M160 64l57 33v67l-57 33-57-33V97Z" fill="url(#core-face)" stroke="#8af5bb" />
+      <path d="M160 75l48 28v55l-48 28-48-28v-55Z" fill="none" stroke="#53aa83" />
+      <Cloud x={131} y={100} width={58} height={58} color="#b1ffd6" strokeWidth={1.35} />
+      <path d="M149 168h22m-16 6h10" fill="none" stroke="#64e7a7" />
+    </g>
+    <path d="M44 179c16 23 104 1 158-26 46-23 76-46 72-61" fill="none" stroke="#4cca94" strokeOpacity=".45" />
+    <path className="core-signal" d="M44 179c16 23 104 1 158-26 46-23 76-46 72-61" pathLength="100" fill="none" stroke="#abffd3" strokeWidth="2.5" strokeLinecap="round" />
+    <circle cx="44" cy="179" r="4" fill="#8bf5be" /><circle cx="274" cy="92" r="4" fill="#8bf5be" />
+  </svg>
+}
+
 function Hero() {
   const [showScene, setShowScene] = useState(false)
   useEffect(() => {
@@ -65,14 +98,16 @@ function Hero() {
       </div>
       <div className="hero-visual" aria-label="Illustration of a connected cloud infrastructure ecosystem">
         <div className="visual-top"><span><i /> LIVE INFRASTRUCTURE</span><span>SYS.01 / CLOUD</span></div>
-        <div className="visual-cross cross-one">+</div><div className="visual-cross cross-two">+</div>
-        <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
-        <div className="visual-glow" />
-        <div className="visual-fallback"><Cloud size={60} strokeWidth={0.8} /><span>CLOUD CORE</span></div>
-        {showScene && <Suspense fallback={null}><InfrastructureScene /></Suspense>}
-        <div className="scene-tag tag-one"><Box size={14} /><span>KUBERNETES<small>ORCHESTRATION</small></span></div>
-        <div className="scene-tag tag-two"><Server size={14} /><span>COMPUTE<small>NODE ACTIVE</small></span></div>
-        <div className="scene-tag tag-three"><Database size={14} /><span>DATA LAYER<small>CONNECTED</small></span></div>
+        <div className="visual-stage">
+          {showScene && <Suspense fallback={null}><InfrastructureScene /></Suspense>}
+          <CloudCoreIllustration />
+          <span className="visual-caption">CLOUD CORE</span>
+        </div>
+        <div className="scene-tags">
+          <div className="scene-tag tag-one"><Box size={14} /><span>KUBERNETES<small>ORCHESTRATION</small></span></div>
+          <div className="scene-tag tag-two"><Server size={14} /><span>COMPUTE<small>NODE ACTIVE</small></span></div>
+          <div className="scene-tag tag-three"><Database size={14} /><span>DATA LAYER<small>CONNECTED</small></span></div>
+        </div>
         <div className="visual-bottom"><span>● NETWORK ONLINE</span><span>INFRASTRUCTURE / 001</span></div>
       </div>
     </div>
